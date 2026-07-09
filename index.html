@@ -4,25 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Milih AI — Kumpulan Tools AI Sederhana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --blue: #0071e3;
-    --blue-dark: #0058b0;
-    --ink: #1d1d1f;
-    --gray: #6e6e73;
-    --line: #e8e8ed;
-    --bg-soft: #f5f5f7;
+    --black: #000000;
+    --white: #ffffff;
+    --cyan: #00e5ff;
+    --gray: #86868b;
+    --line: rgba(255,255,255,0.12);
+    --line-soft: #e8e8ed;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI",
-      Helvetica, Arial, sans-serif;
-    color: var(--ink);
-    background: #ffffff;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--white);
+    background: var(--black);
     -webkit-font-smoothing: antialiased;
   }
+  .mono { font-family: 'JetBrains Mono', monospace; }
 
   /* ---------- Nav ---------- */
   nav {
@@ -32,186 +35,230 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1rem 2rem;
-    background: rgba(255,255,255,0.8);
+    padding: 1.1rem 2rem;
+    background: rgba(0,0,0,0.7);
     backdrop-filter: saturate(180%) blur(20px);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
     border-bottom: 1px solid var(--line);
   }
-  .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
-  .nav-link {
-    color: var(--ink);
+  .brand {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--white);
     text-decoration: none;
-    font-size: 0.92rem;
+  }
+  .brand .dot { color: var(--cyan); }
+  .nav-link {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.9rem;
     font-weight: 500;
-    opacity: 0.8;
+    opacity: 0.75;
   }
   .nav-link:hover { opacity: 1; }
 
   /* ---------- Hero ---------- */
   .hero {
     text-align: center;
-    padding: 7rem 1.5rem 5rem;
-    background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%);
+    padding: 8rem 1.5rem 6rem;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0,229,255,0.10) 0%, rgba(0,0,0,0) 70%),
+      var(--black);
   }
   .eyebrow {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--blue);
-    margin-bottom: 1rem;
+    color: var(--cyan);
+    margin-bottom: 1.2rem;
   }
   .hero h1 {
-    font-size: clamp(2.6rem, 7vw, 5rem);
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
     font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1.02;
-    margin: 0 0 1.1rem;
-    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1.0;
+    margin: 0 0 1.3rem;
+    color: var(--white);
   }
+  .hero h1 .dot { color: var(--cyan); }
   .hero p {
-    font-size: 1.3rem;
-    color: var(--gray);
-    max-width: 620px;
-    margin: 0 auto 2.2rem;
-    line-height: 1.5;
+    font-size: 1.25rem;
+    color: rgba(255,255,255,0.6);
+    max-width: 600px;
+    margin: 0 auto 2.4rem;
+    line-height: 1.55;
     font-weight: 400;
   }
   .cta {
     display: inline-block;
-    background: var(--blue);
-    color: #ffffff;
+    background: var(--cyan);
+    color: #000000;
     text-decoration: none;
-    padding: 0.85rem 1.9rem;
-    border-radius: 980px;
-    font-size: 1.02rem;
-    font-weight: 500;
-    box-shadow: 0 10px 24px rgba(0,113,227,0.28);
-    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    box-shadow: 0 0 0 rgba(0,229,255,0);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
   .cta:hover {
-    background: var(--blue-dark);
     transform: translateY(-2px);
-    box-shadow: 0 14px 30px rgba(0,113,227,0.35);
+    box-shadow: 0 10px 30px rgba(0,229,255,0.35);
   }
 
   /* ---------- Tools grid ---------- */
   .section {
     max-width: 1080px;
     margin: 0 auto;
-    padding: 5rem 1.5rem;
+    padding: 5rem 1.5rem 6rem;
   }
   .section-title {
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
     font-weight: 700;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
     text-align: center;
+    margin-bottom: 0.6rem;
+    font-family: 'JetBrains Mono', monospace;
   }
   .section-subtitle {
     text-align: center;
-    color: var(--gray);
-    font-size: 1.05rem;
+    color: rgba(255,255,255,0.55);
+    font-size: 1.02rem;
     max-width: 480px;
-    margin: 0 auto 3rem;
+    margin: 0 auto 3.2rem;
   }
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 1.5rem;
     perspective: 1400px;
   }
 
   .card {
-    border-radius: 24px;
+    border-radius: 16px;
     overflow: hidden;
     border: 1px solid var(--line);
-    background: #ffffff;
-    transition: transform 0.12s ease-out, box-shadow 0.35s ease;
+    background: #0a0a0a;
+    transition: transform 0.12s ease-out, box-shadow 0.35s ease, border-color 0.35s ease;
     transform-style: preserve-3d;
     will-change: transform;
     display: flex;
     flex-direction: column;
+    text-decoration: none;
+    color: inherit;
   }
   .card:hover {
-    box-shadow: 0 28px 55px rgba(0,0,0,0.12);
+    border-color: rgba(0,229,255,0.4);
+    box-shadow: 0 25px 60px rgba(0,229,255,0.08);
   }
 
   .card-panel {
-    height: 190px;
+    height: 150px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 3.4rem;
+    font-size: 2.6rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    background: linear-gradient(135deg, #111111 0%, #000000 100%);
+    color: var(--cyan);
+    border-bottom: 1px solid var(--line);
   }
-  .panel-blue { background: linear-gradient(135deg, #0071e3 0%, #35a0ff 100%); }
-  .panel-muted { background: var(--bg-soft); }
 
-  .card-body { padding: 1.6rem 1.7rem 1.9rem; flex: 1; display: flex; flex-direction: column; }
-  .card-title { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 0.5rem; }
-  .card-desc { color: var(--gray); font-size: 0.96rem; line-height: 1.5; margin-bottom: 1.3rem; flex: 1; }
+  .card-body { padding: 1.7rem 1.8rem 2rem; flex: 1; display: flex; flex-direction: column; }
+  .card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    margin-bottom: 0.55rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .card-desc {
+    color: rgba(255,255,255,0.55);
+    font-size: 0.94rem;
+    line-height: 1.55;
+    margin-bottom: 1.4rem;
+    flex: 1;
+  }
 
   .card-link {
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
-    color: var(--blue);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.96rem;
+    color: var(--cyan);
+    font-weight: 700;
+    font-size: 0.9rem;
+    font-family: 'JetBrains Mono', monospace;
   }
-  .card-link:hover { text-decoration: underline; }
 
   .badge {
     display: inline-block;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--gray);
-    background: var(--bg-soft);
+    background: rgba(255,255,255,0.06);
     padding: 0.3rem 0.7rem;
-    border-radius: 980px;
+    border-radius: 4px;
     width: fit-content;
     margin-bottom: 0.9rem;
+    font-family: 'JetBrains Mono', monospace;
   }
 
-  .card.disabled { opacity: 0.55; }
+  .card.disabled { opacity: 0.45; pointer-events: none; }
   .card.disabled:hover { transform: none !important; box-shadow: none; }
 
   footer {
     text-align: center;
     padding: 2.5rem 1.5rem 3rem;
-    color: var(--gray);
-    font-size: 0.85rem;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.82rem;
     border-top: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace;
   }
 </style>
 </head>
 <body>
 
 <nav>
-  <a class="brand" href="#top">Milih AI</a>
+  <a class="brand mono" href="#top">milih<span class="dot">.</span>Ai</a>
   <a class="nav-link" href="#tools">Tools</a>
 </nav>
 
 <header class="hero" id="top">
   <div class="eyebrow">Kumpulan Tools AI</div>
-  <h1>Milih AI</h1>
-  <p>Aplikasi-aplikasi AI ringan dan sederhana untuk kebutuhan sehari-hari —
-     mulai dari bahan ajar untuk guru, dan akan terus bertambah.</p>
-  <a class="cta" href="#tools">Lihat Tools</a>
+  <h1 class="mono">milih<span class="dot">.</span>Ai</h1>
+  <p>Bingung itu bukan salahmu, pilihan yang kebanyakan itu masalahnya.
+     Kumpulan tools AI ringan — dari memilih AI yang tepat sampai membuat
+     bahan ajar — dibangun dari data lapangan, bukan tebakan.</p>
+  <a class="cta" href="#tools">Lihat Tools →</a>
 </header>
 
 <section class="section" id="tools">
-  <div class="section-title">Tools</div>
+  <div class="section-title mono">Tools</div>
   <div class="section-subtitle">Pilih aplikasi yang kamu butuhkan.</div>
 
   <div class="grid" id="cardGrid">
-    <div class="card">
-      <div class="card-panel panel-blue">📚</div>
+    <a class="card" href="https://milihai.vercel.app" target="_blank" rel="noopener">
+      <div class="card-panel">?</div>
+      <div class="card-body">
+        <div class="card-title">MilihAI — Kuis Pilih AI</div>
+        <div class="card-desc">
+          Bingung AI mana yang cocok? Jawab beberapa pertanyaan singkat, dapat
+          rekomendasi tools AI yang benar-benar sesuai kebutuhanmu — berdasarkan
+          data lapangan ribuan sesi dan kurasi jujur, bukan daftar ribuan tools.
+        </div>
+        <span class="card-link">Buka App →</span>
+      </div>
+    </a>
+
+    <a class="card" href="https://milihai.streamlit.app" target="_blank" rel="noopener">
+      <div class="card-panel">📚</div>
       <div class="card-body">
         <div class="card-title">BahanAjarKu</div>
         <div class="card-desc">
@@ -219,23 +266,12 @@
           ringkasan materi, tujuan pembelajaran, dan soal latihan. Bisa diunduh
           sebagai Word (.docx).
         </div>
-        <a class="card-link" href="https://milihai.streamlit.app" target="_blank" rel="noopener">
-          Buka App →
-        </a>
+        <span class="card-link">Buka App →</span>
       </div>
-    </div>
+    </a>
 
     <div class="card disabled">
-      <div class="card-panel panel-muted">✨</div>
-      <div class="card-body">
-        <div class="badge">Segera Hadir</div>
-        <div class="card-title">Tool berikutnya</div>
-        <div class="card-desc">Sedang disiapkan — akan muncul di sini begitu selesai.</div>
-      </div>
-    </div>
-
-    <div class="card disabled">
-      <div class="card-panel panel-muted">✨</div>
+      <div class="card-panel">＋</div>
       <div class="card-body">
         <div class="badge">Segera Hadir</div>
         <div class="card-title">Tool berikutnya</div>
@@ -246,13 +282,12 @@
 </section>
 
 <footer>
-  © <span id="year"></span> Milih AI. Dibuat oleh Zul Ashary.
+  © <span id="year"></span> milih.Ai — dibuat oleh Zul Ashary
 </footer>
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Subtle pointer-tracking 3D tilt on cards (skipped for disabled/coming-soon cards)
   document.querySelectorAll('.card:not(.disabled)').forEach(function (card) {
     card.addEventListener('mousemove', function (e) {
       var rect = card.getBoundingClientRect();
